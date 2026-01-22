@@ -1,0 +1,142 @@
+.about-slideshow-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  height: 85vh;
+  background-color: #f7f7f7;
+}
+
+.centered-swiper {
+  width: 100%;
+  max-width: 1500px;
+  height: 60%; 
+}
+
+.small-swiper .swiper-slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.slide-content-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  height: 60%;
+  transition: transform 0.3s ease;
+}
+
+.slide-content-container:hover {
+  transform: translateY(-5px);
+}
+
+.slide-image-container {
+  width: 45%;
+  height: 87%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slide-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.slide-text-container {
+  width: 45%;
+  padding-left: 20px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.section-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.slide-text-container p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #555;
+}
+
+.feature-list,
+.tech-stack-list {
+  font-size: 16px;
+  color: #555;
+  list-style: none;
+  padding-left: 20px;
+}
+
+.feature-list li,
+.tech-stack-list li {
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.feature-list li:before,
+.tech-stack-list li:before {
+  content: '✔';
+  color: #000000;
+  position: absolute;
+  left: -20px;
+  font-size: 18px;
+  top: 2px;
+}
+
+.feature-list li strong,
+.tech-stack-list li strong {
+  font-weight: 600;
+  color: #000000;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .slide-content-container {
+    flex-direction: column;
+  }
+
+  .slide-image-container,
+  .slide-text-container {
+    width: 100%;
+  }
+
+  .section-title {
+    font-size: 20px;
+  }
+
+  .slide-text-container p {
+    font-size: 14px;
+  }
+
+  .feature-list li,
+  .tech-stack-list li {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .slide-text-container {
+    padding-left: 10px;
+  }
+
+  .slide-image {
+    height: 70%;
+  }
+}

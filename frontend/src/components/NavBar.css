@@ -1,0 +1,73 @@
+/* Container for the Header */
+.navContainer {
+  background-color: #000000 !important; /* Black background for the navbar */
+}
+
+/* Task Tracking System title */
+.navHeader {
+  color: #ffffff !important; /* White text for the header title */
+}
+
+/* Navigation Menu Links */
+.navMenuItem {
+  background-color: transparent !important; /* Transparent background for menu items */
+  color: #ffffff !important; /* White text */
+  text-decoration: none; /* No underline */
+  padding: 10px 15px;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.navMenuItem a {
+  color: #ffffff !important; /* White link text */
+  text-decoration: none !important; /* Removes underline for links */
+}
+
+.navMenuItem a:hover,
+.navMenuItem a:focus,
+.navMenuItem a:active {
+  color: #ffffff !important; /* Keeps text white on hover, focus, or active */
+  text-decoration: none !important; /* No underline on hover or focus */
+}
+
+/* Override Carbon's default styles for menu items */
+.cds--header__menu-item,
+.cds--header__menu-item:hover,
+.cds--header__menu-item:focus,
+.cds--header__menu-item:active {
+  background-color: transparent !important; /* Ensures no background color change */
+  color: #ffffff !important; /* White text for Carbon menu items */
+  text-decoration: none !important; /* Removes underline */
+  border: none !important;
+}
+
+/* Global action icons */
+.globalAction {
+  display: flex;
+  align-items: center;
+}
+
+.iconStyle {
+  color: #ffffff !important; /* White icons */
+  transition: color 0.3s ease;
+}
+
+.iconStyle:hover {
+  color: #cccccc !important; /* Lighter gray on hover */
+}
+
+/* Additional overrides for Carbon's header styles */
+.cds--header {
+  background-color: #000000 !important; /* Black navbar background */
+  border-bottom: 1px solid #393939; /* Optional bottom border */
+}
+
+.cds--header__menu-item::after {
+  display: none !important; /* Removes any indicator underlines */
+}
+
+/* Override any focus states */
+.cds--header__menu-item:focus,
+.cds--header__menu-item:active {
+  border-color: transparent !important;
+  outline: none !important;
+}

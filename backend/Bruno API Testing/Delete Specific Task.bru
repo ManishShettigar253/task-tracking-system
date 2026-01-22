@@ -1,0 +1,15 @@
+meta {
+  name: Delete Specific Task
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/api/tasks/:id
+  body: none
+  auth: none
+}
+
+params:path {
+  id: 
+}

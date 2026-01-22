@@ -1,0 +1,129 @@
+/* Main Container Styles */
+.mainContainer {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+    background-color: #f4f4f4;
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+/* Content Area Styles - Adjusted for full width */
+.content {
+    flex: 1;
+    width: 100%;
+    margin: 0;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Search and Button Container - Adjusted to remove margin and padding */
+.searchBtnModalContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    margin-top: 47px;
+    margin-bottom: 0;
+}
+
+/* Search Bar Container */
+.searchBtnModalContainer > div:first-child {
+    flex: 1;
+    max-width: 100%;
+}
+
+/* Add Button Styling */
+.searchBtnModalContainer button {
+    min-width: 120px;
+    height: 40px;
+    transition: transform 0.2s ease;
+}
+
+.searchBtnModalContainer button:hover {
+    transform: translateY(-2px);
+}
+
+/* Tasks Container */
+.tasks-container {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    margin-top: 10rem;
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+    overflow-x: auto; /* Ensure grid elements do not cause horizontal overflow */
+}
+
+/* Footer Styling to match navbar */
+footer {
+    width: 100%;
+    background-color: #161616;
+    color: white;
+    padding: 1rem 0;
+    margin-top: auto;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+@media (max-width: 1200px) {
+    .content {
+        width: 100%;
+        padding: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .content {
+        width: 100%;
+        padding: 0;
+        margin-top: 10px;
+        margin-bottom: 10px;
+        overflow-x: hidden; /* Prevent horizontal overflow in smaller viewports */
+    }
+
+    .searchBtnModalContainer {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%; /* Ensure full width */
+    }
+
+    .searchBtnModalContainer > div:first-child {
+        max-width: 100%;
+    }
+
+    .searchBtnModalContainer button {
+        width: 100%;
+    }
+
+    .tasks-container {
+        grid-template-columns: 1fr;
+        margin: 0; /* Remove additional margins */
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+}
+
+/* Auth Container */
+.auth-container {
+    max-width: 400px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}

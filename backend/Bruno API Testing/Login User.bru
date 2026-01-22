@@ -1,0 +1,23 @@
+meta {
+  name: Login User
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+      "username": "3",
+      "password": "3"
+  }
+  
+}

@@ -1,0 +1,78 @@
+@import '@fortawesome/fontawesome-free/css/all.css';
+
+.cds--footer {
+  background-color: #282c34; /* Background color */
+  color: white; /* Text color */
+  padding: 20px;
+  text-align: center; /* Center text */
+}
+
+.cds--footer__container {
+  max-width: 1200px; /* Max width for the footer */
+  margin: 0 auto; /* Center the container */
+}
+
+.cds--footer__content {
+  display: flex;
+  flex-direction: column; /* Stack items vertically */
+  align-items: center; /* Center align items */
+}
+
+.cds--footer__columns {
+  display: flex; /* Flexbox for two columns */
+  justify-content: space-between; /* Space between columns */
+  width: 100%; /* Full width */
+  margin-bottom: 15px; /* Space below columns */
+}
+
+.cds--footer__contact,
+.cds--footer__social {
+  flex: 1; /* Equal width for both columns */
+  text-align: left; /* Align text to the left */
+  padding: 0 20px; /* Padding for columns */
+}
+
+.cds--footer__contact-link,
+.cds--footer__social-link {
+  color: white;
+  text-decoration: none;
+  display: block; /* Block display for links */
+  margin: 5px 0; /* Space between links */
+  transition: color 0.3s; /* Smooth transition */
+}
+
+.cds--footer__social {
+  display: flex; /* Flexbox for social links */
+  flex-direction: column; /* Stack social links vertically */
+  align-items: center; /* Center align social icons */
+}
+
+.cds--footer__social-links {
+  display: flex; /* Flexbox for social icons */
+  justify-content: center; /* Center social icons */
+  margin-top: 10px; /* Space above icons */
+}
+
+.cds--footer__social-link {
+  font-size: 20px; /* Size of social icons */
+  margin: 0 10px; /* Space between icons */
+}
+
+.cds--footer__contact-link:hover,
+.cds--footer__social-link:hover {
+  color: #61dafb; /* Change color on hover */
+}
+
+.cds--footer__divider {
+  border-top: 1px solid #444; /* Divider line */
+  margin-top: 15px;
+  padding-top: 10px; /* Space above copyright */
+  width: 100%; /* Full width */
+}
+
+.cds--footer__copyright {
+  font-size: 14px; /* Copyright text size */
+  text-align: center; /* Center align copyright text */
+  margin-top: 10px; /* Space above copyright */
+  width: 100%; /* Full width to center */
+}

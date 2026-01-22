@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-lint-format:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Use Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'  # Using Node.js 18 as it's compatible with your dependencies
+    - name: Cache dependencies
+      uses: actions/cache@v3
+      with:
+        path: ~/.npm
+        key: ${{ runner.OS }}-node-${{ hashFiles('**/package-lock.json') }}
+        restore-keys: |
+          ${{ runner.OS }}-node-
+    - name: Install dependencies
+      run: npm ci
+    - name: Check TypeScript compilation
+      run: npx tsc --noEmit
+    - name: Run ESLint
+      run: npm run lint
+    - name: Check Prettier formatting
+      run: npm run format:check
+    - name: Build project
+      run: npm run build

@@ -1,0 +1,15 @@
+meta {
+  name: Display Specific Task
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/tasks/:id
+  body: none
+  auth: none
+}
+
+params:path {
+  id: 
+}

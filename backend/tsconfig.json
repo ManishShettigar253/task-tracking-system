@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "es2016",                                  /* Set the JavaScript language version for emitted JavaScript and include compatible library declarations. */
+    "module": "commonjs",                                /* Specify what module code is generated. */
+    "strict": true,                                      /* Enable all strict type-checking options. */
+    "esModuleInterop": true,                             /* Emit additional JavaScript to ease support for importing CommonJS modules. */
+    "forceConsistentCasingInFileNames": true,           /* Ensure that casing is correct in imports. */
+    "skipLibCheck": true,                                /* Skip type checking all .d.ts files. */
+    "typeRoots": ["./node_modules/@types", "./src/@types"], /* Specify the type declaration files location. */
+    "outDir": "./dist",                                  /* Specify an output folder for all emitted files. */
+    "rootDir": "./src"                                   /* Specify the root folder within your source files. */
+  },
+  "include": ["src/**/*"],                               /* Include all TypeScript files in the src directory. */
+  "exclude": ["node_modules", "**/*.spec.ts"]          /* Exclude node_modules and test files. */
+}

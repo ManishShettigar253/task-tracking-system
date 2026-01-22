@@ -1,0 +1,72 @@
+-- just for reference
+
+postgres=# create database tts;
+CREATE DATABASE
+
+
+postgres=# \c tts
+You are now connected to database "tts" as user "postgres".
+
+
+tts=# \dt
+Did not find any relations.
+
+
+
+tts=# CREATE TABLE tasks (
+tts(#     id SERIAL PRIMARY KEY,
+tts(#     name VARCHAR(255) NOT NULL,
+tts(#     priority VARCHAR(10) CHECK (priority IN ('Low', 'Medium', 'High')) NOT NULL,
+tts(#     status VARCHAR(20) CHECK (status IN ('Not started', 'In progress', 'On hold', 'Complete', 'Canceled')) NOT NULL,
+tts(#     due_date DATE
+tts(# );
+CREATE TABLE
+
+
+
+tts=# \dt
+         List of relations
+ Schema | Name  | Type  |  Owner   
+--------+-------+-------+----------
+ public | tasks | table | postgres
+ 
+ 
+ 
+tts=# INSERT INTO tasks (name, priority, status, due_date) VALUES
+tts-# ('Task 1', 'Low', 'Not started', '2024-11-01'),
+tts-# ('Task 2', 'Medium', 'In progress', '2024-11-05'),
+tts-# ('Task 3', 'High', 'Complete', '2024-10-15'),
+tts-# ('Task 4', 'Low', 'On hold', '2024-11-10'),
+tts-# ('Task 5', 'Medium', 'Canceled', '2024-10-20'),
+tts-# ('Task 6', 'High', 'Not started', '2024-12-01'),
+tts-# ('Task 7', 'Low', 'In progress', '2024-11-15'),
+tts-# ('Task 8', 'Medium', 'Complete', '2024-10-30'),
+tts-# ('Task 9', 'High', 'On hold', '2024-12-05'),
+tts-# ('Task 10', 'Low', 'Canceled', '2024-11-25');
+
+
+
+
+
+tts=# select * from tasks;
+ id |  name   | priority |   status    |  due_date  
+----+---------+----------+-------------+------------
+  1 | Task 1  | Low      | Not started | 2024-11-01
+  2 | Task 2  | Medium   | In progress | 2024-11-05
+  3 | Task 3  | High     | Complete    | 2024-10-15
+  4 | Task 4  | Low      | On hold     | 2024-11-10
+  5 | Task 5  | Medium   | Canceled    | 2024-10-20
+  6 | Task 6  | High     | Not started | 2024-12-01
+  7 | Task 7  | Low      | In progress | 2024-11-15
+  8 | Task 8  | Medium   | Complete    | 2024-10-30
+  9 | Task 9  | High     | On hold     | 2024-12-05
+ 10 | Task 10 | Low      | Canceled    | 2024-11-25
+
+
+
+tts=# CREATE TABLE users (
+tts(#     id SERIAL PRIMARY KEY,
+tts(#     username VARCHAR(50) UNIQUE NOT NULL,
+tts(#     password VARCHAR(255) NOT NULL
+tts(# );
+CREATE TABLE
