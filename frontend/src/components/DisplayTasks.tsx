@@ -52,11 +52,11 @@ const DisplayTasks: React.FC<DisplayTasksProps> = ({ tasks, onDeleteTask, onEdit
   const [currentTask, setCurrentTask] = useState<Task | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
-  const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
+  const [sortDirection, setSortDirection] = useState<'ASC' | 'DESC'>('ASC');
   const [sortKey, setSortKey] = useState<string | null>(null);
 
   const handleSort = (key: string) => {
-    const newDirection = sortKey === key && sortDirection === 'asc' ? 'desc' : 'asc';
+    const newDirection = sortKey === key && sortDirection === 'ASC' ? 'DESC' : 'ASC';
     setSortDirection(newDirection);
     setSortKey(key);
   };
@@ -70,14 +70,14 @@ const DisplayTasks: React.FC<DisplayTasksProps> = ({ tasks, onDeleteTask, onEdit
         const comparison =
           (priorityOrder[aValue as keyof typeof priorityOrder] ?? 0) -
           (priorityOrder[bValue as keyof typeof priorityOrder] ?? 0);
-        return sortDirection === 'asc' ? comparison : -comparison;
+        return sortDirection === 'ASC' ? comparison : -comparison;
       }
 
       if (sortKey === 'status') {
         const comparison =
           (statusOrder[aValue as keyof typeof statusOrder] ?? 0) -
           (statusOrder[bValue as keyof typeof statusOrder] ?? 0);
-        return sortDirection === 'asc' ? comparison : -comparison;
+        return sortDirection === 'ASC' ? comparison : -comparison;
       }
 
       if (sortKey === 'due_date') {
@@ -86,14 +86,14 @@ const DisplayTasks: React.FC<DisplayTasksProps> = ({ tasks, onDeleteTask, onEdit
         const bDate = b.due_date ? new Date(b.due_date) : new Date(0); // Same for b.due_date
 
         // Now compare dates using getTime()
-        return sortDirection === 'asc'
+        return sortDirection === 'ASC'
           ? aDate.getTime() - bDate.getTime()
           : bDate.getTime() - aDate.getTime();
       }
 
       // Handle other fields (like 'name')
-      if (aValue < bValue) return sortDirection === 'asc' ? -1 : 1;
-      if (aValue > bValue) return sortDirection === 'asc' ? 1 : -1;
+      if (aValue < bValue) return sortDirection === 'ASC' ? -1 : 1;
+      if (aValue > bValue) return sortDirection === 'ASC' ? 1 : -1;
       return 0;
     }
     return 0;

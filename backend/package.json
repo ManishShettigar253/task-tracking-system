@@ -1,8 +1,8 @@
 {
-  "name": "carbon-task-tracking-service",
+  "name": "task-tracker-backend",
   "version": "1.0.0",
   "description": "This is a NodeJS and MongoDB backend code for my Task Tracking System Dummy/Practice Project in the internship.",
-  "main": "index.js",
+  "main": "dist/server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "ts-node src/server.ts"
