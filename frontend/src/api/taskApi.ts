@@ -2,7 +2,7 @@
 
 import { Task } from '../types'; // Adjust the path as needed
 
-const API_URL = 'http://localhost:5000/api/tasks'; // Adjust as needed
+const API_URL = 'http://localhost:5001/api/tasks'; // Adjust as needed
 
 export const fetchTasks = async (): Promise<Task[]> => {
   const response = await fetch(API_URL);
