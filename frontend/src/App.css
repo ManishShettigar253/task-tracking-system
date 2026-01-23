@@ -93,22 +93,47 @@ footer {
     }
 
     .searchBtnModalContainer {
-        flex-direction: column;
-        align-items: stretch;
-        width: 100%; /* Ensure full width */
+        flex-direction: row; /* Keep on same line */
+        align-items: center;
+        width: 100%;
+        gap: 0.5rem;
+        padding: 0 1rem;
+        margin-top: 60px;
     }
 
     .searchBtnModalContainer > div:first-child {
-        max-width: 100%;
+        flex: 1;
     }
 
     .searchBtnModalContainer button {
-        width: 100%;
+        min-width: 48px; /* Square button on mobile */
+        padding: 0 0.75rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Fix the symmetry of the + icon */
+    .add-task-btn {
+        padding-right: 0.75rem !important; /* Override Carbon's default padding-right for icons */
+    }
+
+    /* On very small screens, hide the "Add" text to keep the icon perfectly symmetric */
+    @media (max-width: 480px) {
+        .add-task-btn {
+            font-size: 0; /* Hide text */
+            width: 48px;
+            min-width: 48px;
+            padding: 0 !important;
+        }
+        .add-task-btn svg {
+            margin: 0 !important; /* Center the icon */
+        }
     }
 
     .tasks-container {
         grid-template-columns: 1fr;
-        margin: 0; /* Remove additional margins */
+        margin: 0;
     }
 
     .footer-content {
@@ -116,6 +141,50 @@ footer {
         gap: 1rem;
         text-align: center;
     }
+}
+
+/* Action Buttons Styling */
+.actions-container {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.action-btn {
+    background: transparent;
+    border: none;
+    padding: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.action-btn:hover {
+    background-color: #e5e5e5;
+}
+
+.delete-btn {
+    color: #da1e28; /* Carbon error color */
+}
+
+.edit-btn {
+    color: #0f62fe; /* Carbon primary color */
+}
+
+/* Ensure Task Name column is visible */
+.task-name-cell {
+    min-width: 150px;
+    font-weight: 600;
+}
+
+.display-tasks-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    padding: 1rem;
+    -webkit-overflow-scrolling: touch;
 }
 
 /* Auth Container */
@@ -127,3 +196,39 @@ footer {
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
+
+/* Wrapper for the DisplayTasks table to ensure responsiveness */
+.display-tasks-wrapper {
+  width: 100%;
+  overflow-x: auto; /* Enable horizontal scrolling for the table */
+  padding: 0 1rem; /* Add some side padding */
+}
+
+
+/* Specific responsive adjustments for the Tasks Table */
+@media (max-width: 768px) {
+    /* Ensure the table wrapper handles scrolling */
+    .display-tasks-wrapper {
+        margin: 1rem 0;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        background: #fff;
+    }
+
+    /* Force table cells to be more compact or scrollable */
+    .cds--data-table th, 
+    .cds--data-table td {
+        padding: 0.5rem !important;
+        font-size: 0.85rem;
+    }
+    
+    /* Hide lower priority columns if absolutely necessary for space, 
+       otherwise the wrapper scroll will handle it. 
+       Uncomment if "Priority" or "Due Date" should be hidden on very small screens:
+    
+    .cds--data-table th:nth-child(3), .cds--data-table td:nth-child(3) {
+       display: none; 
+    }
+    */
+}
+

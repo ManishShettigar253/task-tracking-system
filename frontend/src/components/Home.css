@@ -60,3 +60,34 @@ img {
   opacity: 1;
   transform: scale(1);
 }
+
+/* Responsive Font Sizes */
+@media (max-width: 1024px) {
+    .welcome-text {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .absolute {
+        justify-content: center;
+        padding-left: 0;
+        text-align: center;
+    }
+    
+    .welcome-text {
+        font-size: 2.5rem;
+        text-align: center;
+        padding: 0 1rem;
+    }
+    
+    .line {
+        white-space: normal; /* Allow wrapping on small screens */
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome-text {
+        font-size: 2rem;
+    }
+}

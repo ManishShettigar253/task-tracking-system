@@ -118,7 +118,7 @@ const DisplayTasks: React.FC<DisplayTasksProps> = ({ tasks, onDeleteTask, onEdit
   );
 
   return (
-    <div>
+    <div className="display-tasks-wrapper">
       <TableContainer>
         <Table aria-label="Task Table">
           <TableHead>
@@ -153,22 +153,30 @@ const DisplayTasks: React.FC<DisplayTasksProps> = ({ tasks, onDeleteTask, onEdit
           <TableBody>
             {currentTasks.map((task) => (
               <TableRow key={task.id}>
-                <TableCell>{task.name}</TableCell>
+                <TableCell className="task-name-cell">{task.name}</TableCell>
                 <TableCell>{task.status}</TableCell>
                 <TableCell>{task.priority}</TableCell>
                 <TableCell>{task.due_date ? formatDate(task.due_date) : '-'}</TableCell>
                 <TableCell>
-                  <button onClick={() => onDeleteTask(task.id)} style={{ border: 'none' }}>
-                    <TrashCan aria-label="Delete Task" />
-                  </button>
-                  <button
-                    onClick={() => {
-                      setCurrentTask(task); // Set current task for editing
-                      setEditModalOpen(true); // Open modal to edit task
-                    }}
-                    style={{ marginLeft: '0.5rem', border: 'none' }}>
-                    <Edit aria-label="Edit Task" />
-                  </button>
+                  <div className="actions-container">
+                    <button 
+                      onClick={() => onDeleteTask(task.id)} 
+                      className="action-btn delete-btn"
+                      aria-label="Delete Task"
+                    >
+                      <TrashCan size={20} />
+                    </button>
+                    <button
+                      onClick={() => {
+                        setCurrentTask(task);
+                        setEditModalOpen(true);
+                      }}
+                      className="action-btn edit-btn"
+                      aria-label="Edit Task"
+                    >
+                      <Edit size={20} />
+                    </button>
+                  </div>
                 </TableCell>
               </TableRow>
             ))}

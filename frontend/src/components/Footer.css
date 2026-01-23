@@ -76,3 +76,17 @@
   margin-top: 10px; /* Space above copyright */
   width: 100%; /* Full width to center */
 }
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .cds--footer__columns {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  
+  .cds--footer__contact,
+  .cds--footer__social {
+    text-align: center;
+    padding: 0;
+  }
+}

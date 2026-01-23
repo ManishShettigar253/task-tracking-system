@@ -29,11 +29,15 @@
   text-decoration: none !important; /* No underline on hover or focus */
 }
 
-/* Override Carbon's default styles for menu items */
+/* Override Carbon's default styles for menu items (support v10 bx-- and v11 cds--) */
 .cds--header__menu-item,
+.bx--header__menu-item,
 .cds--header__menu-item:hover,
+.bx--header__menu-item:hover,
 .cds--header__menu-item:focus,
-.cds--header__menu-item:active {
+.bx--header__menu-item:focus,
+.cds--header__menu-item:active,
+.bx--header__menu-item:active {
   background-color: transparent !important; /* Ensures no background color change */
   color: #ffffff !important; /* White text for Carbon menu items */
   text-decoration: none !important; /* Removes underline */
@@ -56,18 +60,77 @@
 }
 
 /* Additional overrides for Carbon's header styles */
-.cds--header {
+.cds--header, .bx--header {
   background-color: #000000 !important; /* Black navbar background */
   border-bottom: 1px solid #393939; /* Optional bottom border */
 }
 
-.cds--header__menu-item::after {
+.cds--header__menu-item::after, .bx--header__menu-item::after {
   display: none !important; /* Removes any indicator underlines */
 }
 
 /* Override any focus states */
 .cds--header__menu-item:focus,
-.cds--header__menu-item:active {
+.bx--header__menu-item:focus,
+.cds--header__menu-item:active,
+.bx--header__menu-item:active {
   border-color: transparent !important;
   outline: none !important;
+}
+
+/* Responsive Implementation */
+@media (min-width: 1056px) {
+  /* Hide the hamburger menu on desktop */
+  .cds--header__menu-trigger,
+  .bx--header__menu-trigger,
+  .cds--header__menu-toggle,
+  .bx--header__menu-toggle {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1055px) {
+  /* Hide the desktop navigation menu on mobile/tablet */
+  .navMenu {
+    display: none !important;
+  }
+  
+  /* Ensure the hamburger menu is visible */
+  .cds--header__menu-trigger,
+  .bx--header__menu-trigger,
+  .cds--header__menu-toggle,
+  .bx--header__menu-toggle {
+    display: flex !important;
+    background-color: transparent !important;
+    border: none !important;
+    color: #ffffff !important;
+    width: 48px !important;
+    height: 48px !important;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  /* Style the svg icon within the menu toggle explicitly */
+  .cds--header__menu-trigger svg,
+  .bx--header__menu-trigger svg,
+  .cds--header__menu-toggle svg,
+  .bx--header__menu-toggle svg {
+    fill: #ffffff !important;
+    width: 20px !important;
+    height: 20px !important;
+  }
+}
+
+/* Fix SideNav contrast if needed */
+.cds--side-nav, .bx--side-nav {
+  background-color: #161616; /* Dark background */
+  border-right: 1px solid #393939;
+}
+
+.cds--side-nav__link-text, .bx--side-nav__link-text {
+  color: #f4f4f4;
+}
+
+.cds--side-nav__link:hover, .bx--side-nav__link:hover {
+  background-color: #353535;
 }
