@@ -6,7 +6,7 @@ import './App.css';
 import { Add } from '@carbon/icons-react';
 import { Button } from 'carbon-components-react';
 import { useEffect, useState } from 'react';
-import { BrowserRouter as Router, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
 import { addTask, deleteTask, editTask, fetchTasks } from './api/taskApi';
 import About from './components/About';
@@ -21,13 +21,15 @@ import Signup from './components/Signup';
 import Team from './components/Team';
 import { Task } from './types';
 
-const App: React.FC = () => {
+const AppContent: React.FC = () => {
   const [showModal, setShowModal] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [tasks, setTasks] = useState<Task[]>([]);
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
   const [userToken, setUserToken] = useState<string | null>(null);
   const [isSigningUp, setIsSigningUp] = useState<boolean>(false);
+  
+  const location = useLocation();
 
   useEffect(() => {
     const loadTasks = async (): Promise<void> => {
@@ -81,77 +83,95 @@ const App: React.FC = () => {
     }
   };
 
+  // MNC Best Practice: Show footer only on public/informational pages
+  const publicPages = ['/home', '/about', '/team'];
+  const showFooter = publicPages.includes(location.pathname);
+
+  return (
+    <div className="mainContainer">
+      <NavBar 
+        isLoggedIn={isLoggedIn} 
+        onLogout={() => {
+          setIsLoggedIn(false);
+          setUserToken(null);
+          setTasks([]);
+        }} 
+      />
+
+      <div className="content">
+        <Routes>
+          <Route
+            path="/"
+            element={
+              isLoggedIn ? (
+                <Navigate to="/home" />
+              ) : isSigningUp ? (
+                <Signup
+                  onLogin={(token) => {
+                    setUserToken(token);
+                    setIsLoggedIn(true);
+                    setIsSigningUp(false);
+                  }}
+                  onSwitchToLogin={() => setIsSigningUp(false)} // Toggle to login view
+                />
+              ) : (
+                <Login
+                  onLogin={(token) => {
+                    setUserToken(token);
+                    setIsLoggedIn(true);
+                  }}
+                  onSwitchToSignup={() => setIsSigningUp(true)} // Toggle to signup view
+                />
+              )
+            }
+          />
+          <Route path="/home" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/team" element={<Team />} />
+          <Route
+            path="/tasks"
+            element={
+              isLoggedIn ? (
+                <>
+                  <div className="searchBtnModalContainer">
+                    <SearchBar onSearch={setSearchQuery} />
+                    <Button
+                      onClick={() => setShowModal(true)}
+                      size="md"
+                      renderIcon={Add}
+                      iconDescription="Add"
+                      className="add-task-btn">
+                      Add
+                    </Button>
+                    <AddTaskModal
+                      open={showModal}
+                      onClose={() => setShowModal(false)}
+                      onAddTask={addTaskHandler}
+                    />
+                  </div>
+                  <DisplayTasks
+                    tasks={filteredTasks}
+                    onDeleteTask={deleteTaskHandler}
+                    onEditTask={editTaskHandler}
+                  />
+                </>
+              ) : (
+                <Navigate to="/" />
+              )
+            }
+          />
+        </Routes>
+      </div>
+
+      {showFooter && <Footer />}
+    </div>
+  );
+};
+
+const App: React.FC = () => {
   return (
     <Router>
-      <div className="mainContainer">
-        <NavBar onLogin={() => setIsLoggedIn(true)} onLogout={() => setIsLoggedIn(false)} />
-
-        <div className="content">
-          <Routes>
-            <Route
-              path="/"
-              element={
-                isLoggedIn ? (
-                  <Navigate to="/home" />
-                ) : isSigningUp ? (
-                  <Signup
-                    onLogin={(token) => {
-                      setUserToken(token);
-                      setIsLoggedIn(true);
-                      setIsSigningUp(false);
-                    }}
-                    onSwitchToLogin={() => setIsSigningUp(false)} // Toggle to login view
-                  />
-                ) : (
-                  <Login
-                    onLogin={(token) => {
-                      setUserToken(token);
-                      setIsLoggedIn(true);
-                    }}
-                    onSwitchToSignup={() => setIsSigningUp(true)} // Toggle to signup view
-                  />
-                )
-              }
-            />
-            <Route path="/home" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/team" element={<Team />} />
-            <Route
-              path="/tasks"
-              element={
-                isLoggedIn ? (
-                  <>
-                    <div className="searchBtnModalContainer">
-                      <SearchBar onSearch={setSearchQuery} />
-                      <Button
-                        onClick={() => setShowModal(true)}
-                        size="md"
-                        renderIcon={Add}
-                        iconDescription="Add">
-                        Add
-                      </Button>
-                      <AddTaskModal
-                        open={showModal}
-                        onClose={() => setShowModal(false)}
-                        onAddTask={addTaskHandler}
-                      />
-                    </div>
-                    <DisplayTasks
-                      tasks={filteredTasks}
-                      onDeleteTask={deleteTaskHandler}
-                      onEditTask={editTaskHandler}
-                    />
-                  </>
-                ) : (
-                  <Navigate to="/" />
-                )
-              }
-            />
-          </Routes>
-        </div>
-
-        <Footer />
-      </div>
+      <AppContent />
     </Router>
   );
 };

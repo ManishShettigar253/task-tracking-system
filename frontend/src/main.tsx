@@ -1,3 +1,5 @@
+import 'carbon-components/css/carbon-components.min.css';
+import '@carbon/styles/css/styles.css';
 import './index.css';
 
 import React from 'react';

@@ -5,7 +5,7 @@ import 'swiper/css/pagination';
 import './About.css';
 
 import React from 'react';
-import { Navigation, Pagination } from 'swiper/modules';
+import { Autoplay, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import Features from '../assets/Features.png';
@@ -16,12 +16,16 @@ const About: React.FC = () => {
   return (
     <div className="about-slideshow-container">
       <Swiper
-        modules={[Pagination, Navigation]}
+        modules={[Pagination, Autoplay]}
         spaceBetween={30}
         slidesPerView={1}
-        navigation
         pagination={{ clickable: true }}
         loop={true}
+        autoplay={{
+          delay: 3000,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
+        }}
         className="centered-swiper small-swiper">
         {/* Slide for Introduction */}
         <SwiperSlide>

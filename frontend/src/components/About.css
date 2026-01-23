@@ -1,3 +1,4 @@
+
 .about-slideshow-container {
   display: flex;
   justify-content: center;
@@ -110,11 +111,20 @@
 @media (max-width: 1024px) {
   .slide-content-container {
     flex-direction: column;
+    height: auto; /* Allow height to adjust */
+    padding: 20px;
+    width: 90%; /* prevent overflow */
   }
 
   .slide-image-container,
   .slide-text-container {
     width: 100%;
+  }
+
+  .slide-image-container {
+    order: -1; /* Image on top for smaller screens */
+    margin-bottom: 20px;
+    height: 200px;
   }
 
   .section-title {
@@ -130,13 +140,34 @@
     font-size: 14px;
   }
 }
+/* Swiper Navigation Button Styles Removed */
+.centered-swiper {
+  --swiper-theme-color: #000000; /* Match theme color */
+}
+
+@media (max-width: 480px) {
+  /* On phones, Standard professional UX is to rely on touch-swiping and pagination dots. */
+  .centered-swiper {
+    padding-bottom: 30px; /* Make room for pagination dots */
+  }
+}
 
 @media (max-width: 768px) {
+  .about-slideshow-container {
+      height: auto;
+      padding: 20px 0;
+  }
+    
+  .centered-swiper {
+      height: auto;
+  }
+    
   .slide-text-container {
-    padding-left: 10px;
+    padding-left: 0;
   }
 
   .slide-image {
-    height: 70%;
+    height: 100%;
+    object-fit: contain;
   }
 }

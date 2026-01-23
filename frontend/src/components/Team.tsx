@@ -22,10 +22,10 @@ const Team = () => {
       designation: 'Software Developer Intern',
       org: 'Hyperbue - IBM, Kochi',
       image: Intern,
-      linkedin: 'https://www.linkedin.com/in/manish-3b6142207/',
-      github: 'https://github.ibm.com/manish253',
+      linkedin: 'https://www.linkedin.com/in/manish253/',
+      github: 'https://github.com/ManishShettigar253',
       instagram: 'https://www.instagram.com/manish__shettigar/profilecard/?igsh=aGlwemQwdzc2N3g2',
-      youtube: 'https://www.youtube.com/@wanderlustEngineer253',
+      youtube: 'https://www.youtube.com/@wanderTechEngineer',
     },
   ];
 
