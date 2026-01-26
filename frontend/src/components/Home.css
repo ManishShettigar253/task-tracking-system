@@ -1,19 +1,21 @@
-/* Ensures the container stretches to full view height and width */
-.relative {
-  position: relative;
+.home-page-container {
   width: 100%;
-  height: 100vh; /* Full viewport height */
+  overflow-x: hidden;
 }
 
-/* Styles for the background image */
-img {
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+.hero-bg {
   width: 100%;
   height: 100vh;
   object-fit: cover;
 }
 
-/* Welcome text overlay styling */
-.absolute {
+.hero-overlay {
   position: absolute;
   top: 0;
   left: 0;
@@ -21,29 +23,81 @@ img {
   height: 100%;
   display: flex;
   align-items: center;
-  justify-content: start; /* Align text to the left */
-  padding-left: 3rem; /* Padding for left alignment */
+  justify-content: start;
+  padding-left: 3rem;
+  background: rgba(0, 0, 0, 0.4); /* Slightly darker for better button contrast */
 }
 
-/* Welcome text style */
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
 .welcome-text {
   font-size: 4rem;
-  color: black; /* Solid black text */
+  color: white;
   font-weight: bold;
-  text-align: left; /* Align text to the left */
-  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5); /* Optional shadow for contrast */
+  text-align: left;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
-/* Line animation with a popup effect */
+.hero-cta {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hero-cta.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+  transition-delay: 1.2s; /* Appearance after the text animation finishes */
+}
+
+.cta-button {
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  background-color: white !important;
+  color: black !important;
+  border: 2px solid white !important;
+  transition: all 0.3s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.75rem;
+  line-height: 1 !important; /* Forces consistent text baseline */
+}
+
+.cta-button svg {
+  transform: translateY(4px); /* Increased nudge for perfect optical alignment */
+}
+
+.cta-button:hover {
+  background-color: transparent !important; /* Ghost effect on hover */
+  color: white !important; /* White text on dark overlay */
+}
+
+/* If you prefer Black button with White text */
+/* 
+.cta-button {
+  background-color: #000 !important;
+  color: #fff !important;
+  border: 2px solid #000 !important;
+}
+.cta-button:hover {
+  background-color: #fff !important;
+  color: #000 !important;
+}
+*/
+
 .line {
   display: inline-block;
   white-space: nowrap;
-  opacity: 0; /* Initially hidden */
-  transform: scale(0.5); /* Start smaller */
-  animation: popup 1s ease-out forwards; /* Popup animation */
+  opacity: 0;
+  transform: scale(0.5);
+  animation: popup 1s ease-out forwards;
 }
 
-/* Popup animation for scaling and fading in */
 @keyframes popup {
   0% {
     opacity: 0;
@@ -55,10 +109,18 @@ img {
   }
 }
 
-/* Add the "finished" class to keep the animation active after it completes */
 .welcome-text.finished .line {
   opacity: 1;
   transform: scale(1);
+}
+
+.about-section, .team-section {
+  padding: 4rem 2rem;
+  background-color: #f4f4f4; /* Neutral background for sections */
+}
+
+.team-section {
+  background-color: #ffffff; /* Alternate background color */
 }
 
 /* Responsive Font Sizes */
@@ -69,7 +131,7 @@ img {
 }
 
 @media (max-width: 768px) {
-    .absolute {
+    .hero-overlay {
         justify-content: center;
         padding-left: 0;
         text-align: center;
@@ -82,7 +144,11 @@ img {
     }
     
     .line {
-        white-space: normal; /* Allow wrapping on small screens */
+        white-space: normal;
+    }
+
+    .about-section, .team-section {
+      padding: 2rem 1rem;
     }
 }
 

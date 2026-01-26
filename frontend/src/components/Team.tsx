@@ -10,8 +10,9 @@ const Team = () => {
   const teamMembers = [
     {
       name: 'Mr. Visakh VijayKumar',
-      designation: 'Senior Software Developer ( Mentor )',
+      designation: 'Senior Software Developer',
       org: 'Hyperbue - IBM, Kochi',
+      responsibility: 'Project Architecture & Technical Mentorship',
       image: Mentor,
       linkedin: 'https://www.linkedin.com/in/visakh-vijayakumar-23b36882/',
       github: 'https://github.ibm.com/Visakh-Vijayakumar',
@@ -21,6 +22,7 @@ const Team = () => {
       name: 'Manish',
       designation: 'Software Developer Intern',
       org: 'Hyperbue - IBM, Kochi',
+      responsibility: 'Full-Stack Implementation & UI/UX Design',
       image: Intern,
       linkedin: 'https://www.linkedin.com/in/manish253/',
       github: 'https://github.com/ManishShettigar253',
@@ -30,7 +32,7 @@ const Team = () => {
   ];
 
   return (
-    <div className="min-h-screen">
+    <div className="team-wrapper">
       <div className="team-container">
         <h2 className="team-title">Our Team</h2>
         <div className="team-grid">
@@ -40,9 +42,17 @@ const Team = () => {
                 <img className="member-image" src={member.image} alt={member.name} />
               </div>
               <div className="card-content">
-                <p className="member-name">{member.name}</p>
+                <div className="member-header">
+                  <p className="member-name">{member.name}</p>
+                  {member.featured && <span className="featured-label">MENTOR</span>}
+                </div>
                 <p className="member-designation">{member.designation}</p>
                 <p className="member-college">{member.org}</p>
+                
+                <div className="member-responsibility">
+                  <strong>Focus:</strong> {member.responsibility}
+                </div>
+
                 <div className="social-links">
                   {member.linkedin && (
                     <a href={member.linkedin} target="_blank" rel="noopener noreferrer">

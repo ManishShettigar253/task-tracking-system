@@ -1,33 +1,63 @@
 import './Home.css';
-
 import { useEffect, useState } from 'react';
-
 import HomeBg from '../assets/HomeBg.jpg';
+import About from './About';
+import Team from './Team';
 
-const HomeComponent = () => {
+import { Button } from 'carbon-components-react';
+import { ArrowRight } from '@carbon/icons-react';
+import { useNavigate } from 'react-router-dom';
+
+interface HomeProps {
+  isLoggedIn: boolean;
+}
+
+const HomeComponent: React.FC<HomeProps> = ({ isLoggedIn }) => {
   const [finished, setFinished] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
-    // Set the "finished" state after a short duration (when popup animation should complete)
-    const timer = setTimeout(() => setFinished(true), 1500); // After the popup animation finishes
-
+    const timer = setTimeout(() => setFinished(true), 1500);
     return () => clearTimeout(timer);
   }, []);
 
   return (
-    <div className="relative">
-      <img src={HomeBg} alt="Background" className="w-full h-screen object-cover" />
+    <div className="home-page-container">
+      {/* Hero Section */}
+      <section className="hero-section">
+        <img src={HomeBg} alt="Background" className="hero-bg" />
+        <div className="hero-overlay">
+          <div className="hero-content">
+            <h1 className={`welcome-text ${finished ? 'finished' : ''}`}>
+              <span className="line">Welcome to TTS</span>
+              <br />
+              <span className="line">A Project Management</span>
+              <br />
+              <span className="line">Solution</span>
+            </h1>
+            <div className={`hero-cta ${finished ? 'fade-in' : ''}`}>
+              <Button
+                kind="primary"
+                renderIcon={ArrowRight}
+                onClick={() => navigate(isLoggedIn ? '/tasks' : '/')}
+                className="cta-button"
+              >
+                {isLoggedIn ? 'Go to Tasks' : 'Get Started'}
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      {/* Welcome Text with popup effect */}
-      <div className="absolute top-0 left-0 w-full h-full flex items-center justify-start pl-12">
-        <h1 className={`welcome-text ${finished ? 'finished' : ''}`}>
-          <span className="line">Welcome to TTS</span>
-          <br />
-          <span className="line">A Project Management</span>
-          <br />
-          <span className="line">Solution</span>
-        </h1>
-      </div>
+      {/* About Section */}
+      <section id="about" className="about-section">
+        <About />
+      </section>
+
+      {/* Team Section */}
+      <section id="team" className="team-section">
+        <Team />
+      </section>
     </div>
   );
 };

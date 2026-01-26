@@ -1,7 +1,7 @@
 /* eslint-disable max-lines-per-function */
 import './NavBar.css';
 
-import { UserAvatar, Home, Information, User, Task } from '@carbon/icons-react';
+import { UserAvatar, Home, Task } from '@carbon/icons-react';
 import {
   Header,
   HeaderContainer,
@@ -57,12 +57,6 @@ const NavBar: React.FC<NavBarProps> = ({ isLoggedIn, onLogout }) => {
             <CustomHeaderMenuItem className="navMenuItem" element={Link} to="/home">
               Home
             </CustomHeaderMenuItem>
-            <CustomHeaderMenuItem className="navMenuItem" element={Link} to="/about">
-              About
-            </CustomHeaderMenuItem>
-            <CustomHeaderMenuItem className="navMenuItem" element={Link} to="/team">
-              Team
-            </CustomHeaderMenuItem>
             <CustomHeaderMenuItem className="navMenuItem" element={Link} to="/tasks">
               Tasks
             </CustomHeaderMenuItem>
@@ -75,12 +69,6 @@ const NavBar: React.FC<NavBarProps> = ({ isLoggedIn, onLogout }) => {
             <SideNavItems>
               <CustomSideNavLink renderIcon={Home} element={Link} to="/home">
                 Home
-              </CustomSideNavLink>
-              <CustomSideNavLink renderIcon={Information} element={Link} to="/about">
-                About
-              </CustomSideNavLink>
-              <CustomSideNavLink renderIcon={User} element={Link} to="/team">
-                Team
               </CustomSideNavLink>
               <CustomSideNavLink renderIcon={Task} element={Link} to="/tasks">
                 Tasks

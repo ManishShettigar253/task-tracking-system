@@ -52,17 +52,18 @@ const About: React.FC = () => {
               <h4 className="section-title">KEY FEATURES</h4>
               <ul className="feature-list">
                 <li>
-                  <strong>CRUD Operations</strong> - Easily perform Create, Read, Update, and Delete
-                  operations on tasks and users, enhancing efficient project and user management
-                  workflows.
+                  <strong>Direct Task Orchestration</strong> - Intuitive system to Create, Monitor,
+                  Update, and Archive tasks, ensuring a fluid project lifecycle from start to finish.
                 </li>
                 <li>
-                  <strong>Secure Authentication</strong> - User access is protected with JWT-based
-                  authentication, providing encrypted, secure access for authorized users.
+                  <strong>Intelligent Data Navigation</strong> - High-performance sorting and 
+                  search capabilities allow you to locate critical tasks by priority, status, or 
+                  deadline in seconds.
                 </li>
                 <li>
-                  <strong>Reliable Data Management</strong> - Leverages a robust and secure data
-                  storage solution to ensure consistent and scalable data handling.
+                  <strong>Enterprise-Grade Security</strong> - Protected by JWT-based authentication 
+                  and encrypted communication to keep sensitive project data restricted to 
+                  authorized personnel.
                 </li>
               </ul>
             </div>
@@ -79,19 +80,16 @@ const About: React.FC = () => {
               <h4 className="section-title">TECH STACK</h4>
               <ul className="tech-stack-list">
                 <li>
-                  <strong>Frontend</strong> - React.js, Typescript, CSS, Carbon Components.
+                  <strong>Frontend Architecture</strong> - Built with React.js and TypeScript,
+                  utilizing IBM’s Carbon Design System for a professional, accessible UI.
                 </li>
                 <li>
-                  <strong>Frontend Dependecies</strong> - @carbon/icons-react, @carbon/styles,
-                  @fortawesome/fontawesome-free, carbon-components, carbon-components-react,
-                  lucide-react, react, react-dom, react-icons, react-router-dom, swiper
+                  <strong>Backend Infrastructure</strong> - Powered by Node.js and Express.js,
+                  providing a high-concurrency API layer for seamless data flow.
                 </li>
                 <li>
-                  <strong>Backend</strong> - Express.js, Node.js, PostgreSQL.
-                </li>
-                <li>
-                  <strong>Backend Dependecies</strong> - bcrypt, bcryptjs, body-parser, cors,
-                  dotenv, express, jsonwebtoken, pg
+                  <strong>Database & Storage</strong> - Leverages PostgreSQL for relational
+                  data integrity, ensuring enterprise-ready scalability and reliability.
                 </li>
               </ul>
             </div>
