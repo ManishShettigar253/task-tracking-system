@@ -9,7 +9,6 @@ import { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
 import { addTask, deleteTask, editTask, fetchTasks } from './api/taskApi';
-import About from './components/About';
 import AddTaskModal from './components/AddTaskModal';
 import DisplayTasks from './components/DisplayTasks';
 import Footer from './components/Footer';
@@ -18,7 +17,6 @@ import Login from './components/Login';
 import NavBar from './components/NavBar';
 import SearchBar from './components/SearchBar';
 import Signup from './components/Signup';
-import Team from './components/Team';
 import { Task } from './types';
 
 const AppContent: React.FC = () => {
@@ -84,7 +82,7 @@ const AppContent: React.FC = () => {
   };
 
   // MNC Best Practice: Show footer only on public/informational pages
-  const publicPages = ['/home', '/about', '/team'];
+  const publicPages = ['/home'];
   const showFooter = publicPages.includes(location.pathname);
 
   return (
@@ -125,9 +123,7 @@ const AppContent: React.FC = () => {
               )
             }
           />
-          <Route path="/home" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/team" element={<Team />} />
+          <Route path="/home" element={<Home isLoggedIn={isLoggedIn} />} />
           <Route
             path="/tasks"
             element={

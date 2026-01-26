@@ -1,92 +1,138 @@
-@import '@fortawesome/fontawesome-free/css/all.css';
-
 .cds--footer {
-  background-color: #282c34; /* Background color */
-  color: white; /* Text color */
-  padding: 20px;
-  text-align: center; /* Center text */
+  background-color: #161616; /* IBM Dark Theme background */
+  color: #ffffff;
+  padding: 4rem 2rem 2rem 2rem;
+  font-family: 'IBM Plex Sans', sans-serif;
 }
 
 .cds--footer__container {
-  max-width: 1200px; /* Max width for the footer */
-  margin: 0 auto; /* Center the container */
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
 }
 
-.cds--footer__content {
-  display: flex;
-  flex-direction: column; /* Stack items vertically */
-  align-items: center; /* Center align items */
+.cds--footer__logo-section {
+  border-bottom: 1px solid #393939;
+  padding-bottom: 2rem;
+}
+
+.ibm-logo-text {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1;
+  color: #ffffff;
+  margin: 0;
+  /* Simulating the IBM bar effect slightly */
+  background: linear-gradient(to bottom, 
+    #ffffff 0%, #ffffff 10%, 
+    transparent 10%, transparent 15%, 
+    #ffffff 15%, #ffffff 25%,
+    transparent 25%, transparent 30%,
+    #ffffff 30%, #ffffff 40%,
+    transparent 40%, transparent 45%,
+    #ffffff 45%, #ffffff 55%,
+    transparent 55%, transparent 60%,
+    #ffffff 60%, #ffffff 70%,
+    transparent 70%, transparent 75%,
+    #ffffff 75%, #ffffff 85%,
+    transparent 85%, transparent 90%,
+    #ffffff 90%, #ffffff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .cds--footer__columns {
-  display: flex; /* Flexbox for two columns */
-  justify-content: space-between; /* Space between columns */
-  width: 100%; /* Full width */
-  margin-bottom: 15px; /* Space below columns */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
 }
 
-.cds--footer__contact,
-.cds--footer__social {
-  flex: 1; /* Equal width for both columns */
-  text-align: left; /* Align text to the left */
-  padding: 0 20px; /* Padding for columns */
+.cds--footer__column {
+  flex: 1;
+  min-width: 200px;
 }
 
-.cds--footer__contact-link,
-.cds--footer__social-link {
-  color: white;
+.footer-column-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #f4f4f4;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-link {
+  font-size: 0.875rem;
+  color: #c6c6c6;
   text-decoration: none;
-  display: block; /* Block display for links */
-  margin: 5px 0; /* Space between links */
-  transition: color 0.3s; /* Smooth transition */
+  transition: color 0.2s ease;
 }
 
-.cds--footer__social {
-  display: flex; /* Flexbox for social links */
-  flex-direction: column; /* Stack social links vertically */
-  align-items: center; /* Center align social icons */
+.footer-link:hover {
+  color: #ffffff;
 }
 
-.cds--footer__social-links {
-  display: flex; /* Flexbox for social icons */
-  justify-content: center; /* Center social icons */
-  margin-top: 10px; /* Space above icons */
+.cds--footer__bottom-section {
+  border-top: 1px solid #393939;
+  padding-top: 2rem;
 }
 
-.cds--footer__social-link {
-  font-size: 20px; /* Size of social icons */
-  margin: 0 10px; /* Space between icons */
+.bottom-links-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
 }
 
-.cds--footer__contact-link:hover,
-.cds--footer__social-link:hover {
-  color: #61dafb; /* Change color on hover */
+.bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
 }
 
-.cds--footer__divider {
-  border-top: 1px solid #444; /* Divider line */
-  margin-top: 15px;
-  padding-top: 10px; /* Space above copyright */
-  width: 100%; /* Full width */
+.bottom-links a {
+  font-size: 0.8125rem; /* Slightly smaller for a more refined look */
+  color: #c6c6c6;
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
-.cds--footer__copyright {
-  font-size: 14px; /* Copyright text size */
-  text-align: center; /* Center align copyright text */
-  margin-top: 10px; /* Space above copyright */
-  width: 100%; /* Full width to center */
+.bottom-links a:hover {
+  color: #ffffff;
 }
 
-/* Responsive Styles */
+.copyright {
+  font-size: 0.8125rem;
+  color: #8d8d8d;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 400;
+}
+
+.copyright p {
+  margin: 0;
+}
+
+.footer-text {
+  font-size: 0.875rem;
+  color: #c6c6c6;
+  line-height: 1.5;
+}
+
+/* Responsive */
 @media (max-width: 768px) {
   .cds--footer__columns {
     flex-direction: column;
-    gap: 2rem;
-  }
-  
-  .cds--footer__contact,
-  .cds--footer__social {
-    text-align: center;
-    padding: 0;
+    gap: 3rem;
   }
 }
